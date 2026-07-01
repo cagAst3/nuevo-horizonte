@@ -128,6 +128,9 @@ main {
 .menu {
     list-style: none; /* Borramos los puntitos de la lista */
     display: flex; /* Colocamos los botones en una sola fila horizontal */
+    flex-direction: row; /* Mantiene la orientación horizontal */
+    flex-wrap: wrap; /* Permite que los elementos se ajusten sin romper el orden */
+    gap: 6px; /* Separación ligera entre opciones */
 }
 
 /* Estilos para cada enlace del menú */
@@ -502,6 +505,101 @@ ul.submenu a:hover {
 
 
 
+
+.formularios-home {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card-formulario {
+    display: block;
+    text-align: center;
+    padding: 20px;
+    background: #f5f9ff;
+    border: 1px solid #d7e7ff;
+    border-radius: 12px;
+    color: #1350bb;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-formulario:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(19, 80, 187, 0.12);
+}
+
+/* Formularios simples */
+.formulario-wrapper {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 35px;
+    background: linear-gradient(135deg, #0f3f8a 0%, #1350bb 100%);
+    border: 1px solid #cfe0ff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+}
+
+.formulario-wrapper h1 {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.formulario-wrapper p {
+    margin-bottom: 25px;
+    color: #eaf3ff;
+}
+
+.formulario-simple {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-row label {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.form-row input,
+.form-row textarea {
+    padding: 12px 14px;
+    border: 1px solid #c7d8f7;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    background: #ffffff;
+    color: #123b7a;
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+    border-color: #ffd700;
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.25);
+}
+
+.btn-formulario {
+    border: none;
+    background: #ffd700;
+    color: #0f3f8a;
+    padding: 12px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    width: fit-content;
+}
+
+.btn-formulario:hover {
+    background: #ffea70;
+}
 
 /* ============================================================================ */
 /* 5. PÁGINA NOSOTROS Y SUB-PÁGINAS (nosotros.html, historia, instalaciones...) */

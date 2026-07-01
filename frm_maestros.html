@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Maestros - Nuevo Horizonte</title>
+    <link rel="stylesheet" href="css/estilos_generales.css">
+</head>
+<body>
+    <header class="main-header">
+        <img src="img/logo.png" alt="Logo Nuevo Horizonte" class="logo">
+
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li class="con-submenu">
+                    <a href="nosotros.html">Nosotros</a>
+                    <ul class="submenu">
+                        <li><a href="nosotros_historia.html">Historia</a></li>
+                        <li><a href="nosotros_instalaciones.html">Instalaciones</a></li>
+                        <li><a href="nosotros_mision.html">Misión</a></li>
+                        <li><a href="nosotros_vision.html">Visión</a></li>
+                        <li><a href="nosotros_perfil_institucional.html">Perfil</a></li>
+                    </ul>
+                </li>
+                <li class="con-submenu">
+                    <a href="programa_academico.html">Programa Académico</a>
+                    <ul class="submenu">
+                        <li><a href="programa_preescolar.html">Preescolar</a></li>
+                        <li><a href="programa_primaria.html">Primaria</a></li>
+                        <li><a href="programa_bachillerato.html">Bachillerato</a></li>
+                    </ul>
+                </li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="noticias.html">Noticias</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <div class="search-container">
+            <form action="#">
+                <input type="text" class="search-input" placeholder="Buscar...">
+                <button type="submit" class="search-btn">🔍</button>
+            </form>
+        </div>
+    </header>
+
+    <main>
+        <section class="container">
+            <div class="formulario-wrapper">
+                <h1>Formulario de Maestros</h1>
+                <p>Comparte tus datos para formar parte del equipo docente.</p>
+
+                <form class="formulario-simple">
+                    <div class="form-row">
+                        <label for="nombre-docente">Nombre completo</label>
+                        <input type="text" id="nombre-docente" name="nombre-docente" placeholder="Tu nombre" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="especialidad">Especialidad o materia</label>
+                        <input type="text" id="especialidad" name="especialidad" placeholder="Ej. Matemáticas" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="correo-docente">Correo electrónico</label>
+                        <input type="email" id="correo-docente" name="correo-docente" placeholder="ejemplo@correo.com" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="telefono-docente">Teléfono</label>
+                        <input type="tel" id="telefono-docente" name="telefono-docente" placeholder="0000-0000">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="experiencia">Experiencia</label>
+                        <textarea id="experiencia" name="experiencia" rows="4" placeholder="Cuéntanos tu experiencia docente..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-formulario">Enviar datos</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <p>📍 Calle Falsa 123, Ciudad</p>
+                    <p>📞 (123) 456-7890</p>
+                    <p>📧 info@nuevohorizonte.edu</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="nosotros_historia.html">Nuestra Historia</a></li>
+                        <li><a href="servicios.html">Servicios</a></li>
+                        <li><a href="contacto.html">Inscripciones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Síguenos</h3>
+                    <ul>
+                        <li>Facebook | Instagram | Twitter</li>
+                        <li><em>Luz, Ciencia y Virtud.</em></li>
+                    </ul>
+                </div>
+            </div>
+            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+            <p>&copy; 2023 Colegio Nuevo Horizonte. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
