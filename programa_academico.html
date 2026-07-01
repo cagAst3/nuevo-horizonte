@@ -1,0 +1,75 @@
+<!DOCTYPE html> <!-- Indica el tipo de documento -->
+<html lang="es">
+<!-- Página que resume los niveles educativos del colegio -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programas Académicos - Nuevo Horizonte</title>
+    <link rel="stylesheet" href="css/estilos_generales.css">
+</head>
+<body>
+    <header class="main-header">
+        <img src="img/logo.png" alt="Logo Nuevo Horizonte" class="logo">
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li class="con-submenu">
+                    <a href="nosotros.html">Nosotros</a>
+                    <ul class="submenu">
+                        <li><a href="nosotros_historia.html">Historia</a></li>
+                        <li><a href="nosotros_instalaciones.html">Instalaciones</a></li>
+                        <li><a href="nosotros_mision.html">Misión</a></li>
+                        <li><a href="nosotros_vision.html">Visión</a></li>
+                        <li><a href="nosotros_perfil_institucional.html">Perfil</a></li>
+                    </ul>
+                </li>
+                <li class="con-submenu">
+                    <a href="programa_academico.html">Programa Académico</a>
+                    <ul class="submenu">
+                        <li><a href="programa_preescolar.html">Preescolar</a></li>
+                        <li><a href="programa_primaria.html">Primaria</a></li>
+                        <li><a href="programa_bachillerato.html">Bachillerato</a></li>
+                    </ul>
+                </li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="noticias.html">Noticias</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="search-container">
+            <form action="#"><input type="text" class="search-input" placeholder="Buscar..."><button type="submit" class="search-btn">🔍</button></form>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="titulo-seccion">Niveles Educativos</h1>
+        <!-- Grid de Programas: Acceso directo a los tres niveles principales -->
+        <div class="programas-grid">
+            <div class="programa-card">
+                <a href="programa_preescolar.html">
+                    <h3>Preescolar</h3>
+                    <img src="img/preescolar.png" alt="Preescolar">
+                </a>
+            </div>
+            <div class="programa-card">
+                <a href="programa_primaria.html">
+                    <h3>Primaria</h3>
+                    <img src="img/primaria.jpg" alt="Primaria">
+                </a>
+            </div>
+            <div class="programa-card">
+                <a href="programa_bachillerato.html">
+                    <h3>Bachillerato</h3>
+                    <img src="img/bachillerato.png" alt="Bachillerato">
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2023 Colegio Nuevo Horizonte. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

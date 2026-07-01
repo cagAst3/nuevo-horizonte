@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Nuevo Horizonte</title>
+    <link rel="stylesheet" href="css/estilos_generales.css">
+</head>
+<body>
+    <header class="main-header">
+        <img src="img/logo.png" alt="Logo Nuevo Horizonte" class="logo">
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li class="con-submenu">
+                    <a href="nosotros.html">Nosotros</a>
+                    <ul class="submenu">
+                        <li><a href="nosotros_historia.html">Historia</a></li>
+                        <li><a href="nosotros_instalaciones.html">Instalaciones</a></li>
+                        <li><a href="nosotros_mision.html">Misión</a></li>
+                        <li><a href="nosotros_vision.html">Visión</a></li>
+                        <li><a href="nosotros_perfil_institucional.html">Perfil</a></li>
+                    </ul>
+                </li>
+                <li class="con-submenu">
+                    <a href="programa_academico.html">Programa Académico</a>
+                    <ul class="submenu">
+                        <li><a href="programa_preescolar.html">Preescolar</a></li>
+                        <li><a href="programa_primaria.html">Primaria</a></li>
+                        <li><a href="programa_bachillerato.html">Bachillerato</a></li>
+                    </ul>
+                </li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="noticias.html">Noticias</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="search-container">
+            <form action="#"><input type="text" class="search-input" placeholder="Buscar..."><button type="submit" class="search-btn">🔍</button></form>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="titulo-seccion">Contáctanos</h1>
+        
+        <!-- Contenedor Wrapper: Divide la página en formulario e información lateral -->
+        <div class="contacto-wrapper">
+            <!-- Sección del Formulario: Captura de datos para interesados -->
+            <section class="contacto-form-section">
+                <h2>Formulario de Inscripción y Consulta</h2>
+                <p>Completa el siguiente formulario para solicitar información detallada o iniciar el proceso de pre-inscripción de tu hijo(a).</p>
+                
+                <!-- Etiqueta form: Define dónde se enviarán los datos. "required" obliga a llenar el campo -->
+                <form action="#" method="POST" class="contacto-form">
+                    <div class="form-group">
+                        <!-- label: Es el texto descriptivo del campo -->
+                        <label for="nombre">Nombre Completo del Acudiente:</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico:</label>
+                        <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono de Contacto:</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="(123) 456-7890" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="interes">Nivel de Interés:</label>
+                        <select id="interes" name="interes">
+                            <option value="preescolar">Preescolar</option>
+                            <option value="primaria">Primaria</option>
+                            <option value="bachillerato">Bachillerato</option>
+                            <option value="otros">Otros Servicios / Consultas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje o Comentarios:</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" placeholder="Cuéntanos tus dudas o inquietudes..."></textarea>
+                    </div>
+                    <button type="submit" class="cta-btn" style="border: none; cursor: pointer; width: 100%; display: block; text-align: center;">Enviar Solicitud</button>
+                </form>
+            </section>
+
+            <!-- Sidebar: Contiene datos físicos y el mapa de ubicación -->
+            <aside class="contacto-info-sidebar">
+                <div class="info-card"> <!-- Tarjeta azul con datos de contacto -->
+                    <h3>Datos Institucionales</h3>
+                    <p><strong>📍 Ubicación:</strong> Calle Falsa 123, Ciudad</p>
+                    <p><strong>📞 Teléfono:</strong> (123) 456-7890</p>
+                    <p><strong>📧 Email:</strong> info@nuevohorizonte.edu</p>
+                    <p><strong>⏰ Horario de Atención:</strong> Lunes a Viernes: 7:00 AM - 4:00 PM</p>
+                    <p style="margin-top: 20px; font-style: italic; font-weight: bold; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px;">"Luz, Ciencia y Virtud"</p>
+                </div>
+
+                <div class="mapa-mini"> <!-- Integración de Google Maps -->
+                    <h3 style="color: #1350bb; margin-bottom: 15px;">Encuéntranos en el Mapa</h3>
+                    <div class="mapa-container" style="padding-bottom: 75%; border: 3px solid #1350bb;">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.4258285521!2d-74.062083!3d4.711!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNMKwNDInMzkuNiJOIDc0wrAwMyczMy41Ilc!5e0!3m2!1ses!2sco!4v1620000000000!5m2!1ses!2sco" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer"><div class="footer-content"><p>&copy; 2023 Colegio Nuevo Horizonte.</p></div></footer>
+</body>
+</html>

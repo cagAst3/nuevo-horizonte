@@ -1,0 +1,952 @@
+/* ============================================================================ */
+/* 1. ESTILOS BASE Y CONFIGURACIÓN GENERAL                                      */
+/* ============================================================================ */
+
+/* El selector asterisco (*) aplica a absolutamente todas las etiquetas HTML del sitio */
+* {
+    margin: 0; /* Borra los márgenes automáticos que los navegadores ponen a los textos y cajas */
+    padding: 0; /* Borra el relleno interno por defecto (útil para listas y botones) */
+    /* box-sizing: border-box es fundamental: hace que si defines un ancho de 100px, 
+       los bordes y el padding se queden DENTRO de esos 100px y no hagan la caja más grande */
+    box-sizing: border-box; 
+}
+
+/* Estilos para la raíz del documento y el cuerpo */
+html, body {
+    min-height: 100%; /* El documento siempre debe medir al menos el alto de la pantalla */
+    height: 100%; 
+    /* Establecemos la fuente principal para que todo el colegio tenga la misma letra */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* El body es el contenedor de toda la página */
+body {
+    display: flex; /* Activamos Flexbox para controlar la posición del header, main y footer */
+    flex-direction: column; /* Organizamos los elementos en una columna (uno encima de otro) */
+    min-height: 100vh; /* Forzamos a que el cuerpo mida el 100% de la altura de la ventana del navegador */
+}
+
+/* La etiqueta <main> envuelve el contenido único de cada página */
+main {
+    /* flex: 1 le dice al navegador: "Toma todo el espacio libre que quede entre el header y el footer".
+       Esto es lo que evita que el footer se suba a la mitad de la pantalla si hay poco texto. */
+    flex: 1; 
+}
+
+/* Clase .container: se usa para que el contenido no se estire de lado a lado en pantallas anchas */
+.container {
+    max-width: 1200px; /* Limitamos el ancho a 1200px para una mejor lectura */
+    margin: 0 auto; /* Centra el contenedor automáticamente en el medio de la pantalla */
+    padding: 40px 20px; /* Agregamos 40px de aire arriba/abajo y 20px a los lados */
+}
+
+/* Estilo para imágenes decorativas centradas en páginas de texto (Misión, Visión, Perfil) */
+.img-contenido-centrada {
+    max-width: 450px; /* No permitimos que la imagen sea más ancha que esto */
+    width: 100%; /* Pero si la pantalla es pequeña, se encoge sola */
+    height: auto; /* Evita que la imagen se vea estirada o aplastada */
+    border-radius: 10px; /* Suaviza las esquinas */
+    margin-bottom: 25px; /* Espacio de separación con el texto que viene después */
+    display: block; /* Cambiamos a bloque para poder centrar con márgenes automáticos */
+    margin-left: auto; /* Centrado automático a la izquierda */
+    margin-right: auto; /* Centrado automático a la derecha */
+    border: 3px solid #1350bb; /* Marco con el color azul del colegio */
+    /* Sombra suave para dar un efecto de que la foto "flota" sobre la página */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================================ */
+/* 2. ENCABEZADO Y MENÚ DE NAVEGACIÓN (Global)                                  */
+/* ============================================================================ */
+
+/* El header es la franja azul superior */
+.main-header {
+    background-color: #1350bb; /* Color de identidad del colegio */
+    display: flex; /* Activamos Flexbox para alinear el logo, el menú y el buscador */
+    align-items: center; /* Centramos todos los elementos verticalmente (que no queden unos arriba y otros abajo) */
+    padding: 10px 20px; /* Relleno interno para que nada toque los bordes del navegador */
+    justify-content: space-between; /* Empuja el logo a la izquierda y el menú/buscador a la derecha */
+}
+
+/* El logotipo del colegio */
+.logo {
+    height: 50px; /* Altura controlada para que la barra no sea demasiado alta */
+    width: auto; /* El ancho se calcula solo para no deformar el escudo */
+    margin-right: 20px; /* Espacio de seguridad entre el logo y el inicio del menú */
+}
+
+/* Contenedor del buscador (input + botón lupa) */
+.search-container form {
+    display: flex; /* Mantiene pegados el cuadro blanco y el botón gris de la lupa */
+}
+
+/* El campo de texto donde el usuario escribe */
+.search-input {
+    padding: 8px 12px; /* Espacio para que el texto no toque los bordes del cuadro */
+    border: none; /* Quitamos el borde negro feo que viene por defecto */
+    border-radius: 20px 0 0 20px; /* Redondeamos solo la parte izquierda para unirlo al botón */
+    outline: none; /* Evita que salga un borde azul chillón al hacer clic */
+    font-size: 14px;
+}
+
+/* El botón de enviar la búsqueda (lupa) */
+.search-btn {
+    padding: 8px 15px; /* Espacio interno del botón */
+    border: none; /* Sin bordes */
+    background-color: #eee; /* Gris muy suave */
+    border-radius: 0 20px 20px 0; /* Redondeamos solo la parte derecha */
+    cursor: pointer; /* Cambiamos el puntero a una manito para indicar que se puede clicar */
+    transition: background 0.3s; /* Hace que el cambio de color al pasar el mouse sea suave */
+}
+
+/* Efecto visual al pasar el mouse por la lupa */
+.search-btn:hover {
+    background-color: #ccc; /* El gris se oscurece un poco */
+}
+
+/* Estilos de la lista que forma el menú (ul) */
+.menu {
+    list-style: none; /* Borramos los puntitos de la lista */
+    display: flex; /* Colocamos los botones en una sola fila horizontal */
+}
+
+/* Estilos para cada enlace del menú */
+.menu a {
+    display: block; /* Hacemos que todo el espacio del botón sea clickable */
+    color: #fff; /* Color de letra blanco para resaltar en el fondo azul */
+    text-decoration: none; /* Quitamos el subrayado de los enlaces */
+    padding: 20px; /* Damos mucho espacio para que sea fácil de tocar en celulares */
+    font-weight: 600; /* Letra semi-negrita */
+    letter-spacing: 0.02em; /* Separamos un pelín las letras para elegancia */
+}
+
+/* Efecto cuando el mouse está sobre una opción del menú */
+.menu a:hover {
+    background-color: #0b2e6a; /* Fondo azul más oscuro para dar feedback al usuario */
+}
+
+/* Los elementos que contienen un menú desplegable (Nosotros, Programa) */
+.menu li {
+    /* position: relative es clave: le dice al submenú que debe aparecer 
+       tomando como referencia la posición de este elemento */
+    position: relative; 
+}
+
+/* El contenedor del submenú (las opciones ocultas) */
+ul.submenu {
+    display: none; /* Empezamos con el submenú totalmente invisible */
+    position: absolute; /* Lo sacamos del flujo normal para que flote sobre el contenido de abajo */
+    top: 100%; /* Aparece justo donde termina el botón padre */
+    left: 0; /* Alineado al borde izquierdo del botón padre */
+    background-color: #1350bb; /* Fondo igual al header */
+    min-width: 210px; /* Ancho mínimo para que quepan bien las palabras */
+    list-style: none; /* Sin puntitos */
+    /* z-index: 1000 es como una capa: asegura que el menú flote POR ENCIMA 
+       de las fotos, videos o mapas que haya en la página */
+    z-index: 1000; 
+    border-radius: 0 0 10px 10px; /* Solo redondeamos las esquinas de abajo */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15); /* Sombra intensa para efecto de elevación */
+}
+
+/* Esta regla es magia: cuando pasas el mouse por el LI padre, el submenú se vuelve visible */
+li.con-submenu:hover > ul.submenu {
+    display: block; /* Cambia de 'none' (invisible) a 'block' (visible) */
+}
+
+/* Estilos de los botones del submenú */
+ul.submenu a {
+    padding: 12px 20px; /* Un poco más pequeño que el menú principal */
+    font-weight: 500; /* Letra normal, no tan gruesa */
+}
+
+/* Efecto de selección en el submenú */
+ul.submenu a:hover {
+    background-color: #0f3f8a; /* Un azul intermedio */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================================ */
+/* 3. PIE DE PÁGINA (Global)                                                    */
+/* ============================================================================ */
+
+/* Franja azul de cierre del sitio */
+.site-footer {
+    background-color: #1350bb;
+    color: #fff; /* Texto blanco */
+    padding: 25px 20px; /* Espacio interno */
+    margin-top: 40px; /* Separación de 40px con el contenido de arriba */
+}
+
+/* Alineación de la información de cierre */
+.footer-content {
+    max-width: 1200px; /* Misma medida que el contenedor principal */
+    margin: 0 auto;
+    text-align: center; /* Centrado general */
+    line-height: 1.6; /* Separación cómoda entre renglones de texto */
+}
+
+/* El sistema de columnas del pie de página */
+.footer-grid {
+    display: grid; /* Activamos la rejilla (CSS Grid) */
+    /* repeat(auto-fit...): Esto es lo que hace que en computadoras haya 3 columnas 
+       y en celulares se pongan una debajo de otra solas */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 40px; /* Espacio entre cada columna */
+    text-align: left; /* La info se lee mejor alineada a la izquierda */
+}
+
+/* Títulos de las columnas (Contacto, Enlaces, Síguenos) */
+.footer-col h4 {
+    margin-bottom: 15px; /* Espacio debajo del título */
+    color: #ffd700; /* Color amarillo oro institucional */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================================ */
+/* 4. PÁGINA DE INICIO (index.html)                                             */
+/* ============================================================================ */
+
+/* El bloque de bienvenida principal (Foto + Mensaje) */
+.hero {
+    display: flex; /* Mitad foto, mitad texto */
+    align-items: center; /* Los centra verticalmente */
+    min-height: 60vh; /* Ocupa al menos el 60% de la pantalla */
+    background-color: #f9f9f9; /* Un gris muy clarito de fondo */
+    flex-wrap: wrap; /* Si la pantalla es pequeña, la foto se va arriba y el texto abajo */
+}
+
+/* Contenedor de la imagen del edificio */
+.hero-image {
+    flex: 1 1 40%; /* Intenta quedarse con el 40% del ancho */
+    max-width: 550px; /* Achicada según solicitud para que no domine toda la vista */
+    min-width: 300px; /* No permite que se encoja tanto que no se vea nada */
+    border-radius: 20px; /* Esquinas redonditas */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08); /* Sombra suave para dar volumen */
+    overflow: hidden; /* Imprescindible para que la foto respete el redondeo de las esquinas */
+}
+
+/* Ajuste interno de la foto */
+.hero-image img {
+    width: 100%; /* La foto se expande hasta llenar su cajita */
+    height: auto; /* Mantiene la proporción */
+    display: block; /* Quita un pequeño espacio en blanco que los navegadores dejan debajo de las fotos */
+}
+
+/* Bloque del texto a la derecha de la foto */
+.hero-text {
+    flex: 1 1 50%; /* Ocupa la otra mitad del espacio */
+    padding: 50px; /* Mucho espacio de "aire" para que el texto sea elegante */
+    min-width: 300px; /* No se achica demasiado */
+}
+
+/* Título dinámico "Excelencia Educativa..." */
+.hero-text h1 {
+    /* clamp(min, pref, max): Esto es tecnología pura. 
+       Hace que el título sea gigante en PC y se achique solo en móviles */
+    font-size: clamp(2rem, 4vw, 3.5rem); 
+    color: #1350bb; /* Azul institucional */
+    margin-bottom: 20px; /* Espacio con el párrafo de abajo */
+}
+
+/* Texto debajo de la foto del colegio */
+.image-caption {
+    padding: 15px;
+    text-align: center; /* Centrado debajo de la foto */
+    color: #000000;
+    background-color: rgba(19,80,187,0.08); /* Fondo azul cristalino */
+}
+
+/* Imagen de la sección "¿Por qué nosotros?" */
+.img-presentacion-home {
+    max-width: 450px; /* Achicada según solicitud */
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    border: 4px solid #1350bb;
+    display: block; /* Necesario para centrar */
+    margin: 0 auto; /* Centrado horizontal */
+}
+
+/* Imagen de la noticia destacada (Robótica) */
+.noticia-img {
+    max-width: 400px; /* Reducida para que no tape el texto */
+    width: 100%;
+    height: 300px; /* Altura controlada */
+    object-fit: cover; /* Recorta la imagen para llenar el espacio sin deformarse */
+    border-radius: 15px;
+}
+
+/* Imágenes de las 3 cajitas de noticias de abajo */
+.noticia-card-home img {
+    height: 180px; /* Achicadas para que la cuadrícula se vea compacta */
+    width: 100%;
+    object-fit: cover; /* Mantiene la estética */
+}
+
+/* La cuadrícula de la galería del campus */
+.galeria-home {
+    display: grid; /* Usamos rejilla */
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* Fotos pequeñas y dinámicas */
+    gap: 15px; /* Separación entre fotos */
+}
+
+/* Fotos de la galería */
+.galeria-home img {
+    width: 100%;
+    height: 180px; /* Todas miden lo mismo para orden visual */
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Cuadrícula para los valores del colegio (Respeto, Excelencia...) */
+.valores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px; /* Espacio entre los valores */
+    margin-top: 40px; 
+    text-align: center;
+}
+
+/* Los círculos de los valores (Respeto, Innovación...) */
+.valor-card {
+    background: #fdfdfd;
+    padding: 30px; /* Espacio interno */
+    border-radius: 50%; /* Esto es lo que crea el círculo perfecto */
+    width: 220px; /* El ancho debe ser igual al alto */
+    height: 220px;
+    margin: 0 auto; /* Centra los círculos */
+    display: flex; 
+    flex-direction: column; /* Apila emoji y texto */
+    justify-content: center; /* Centra todo dentro del círculo */
+    border: 2px dashed #1350bb; /* Borde de rayitas azul */
+    transition: all 0.3s ease; /* Prepara la animación de giro */
+}
+
+/* Animación divertida cuando el mouse toca un valor */
+.valor-card:hover {
+    background: #1350bb;
+    color: white; /* Letra blanca para contrastar */
+    transform: rotate(5deg); /* Se inclina un poquito */
+}
+
+/* El banner azul "Listo para empezar el viaje" */
+.cta-home {
+    /* Un degradado azul encima de una foto del colegio */
+    background: linear-gradient(rgba(19, 80, 187, 0.9), rgba(19, 80, 187, 0.9)), url('../img/colegio.png');
+    background-size: cover; /* La foto cubre todo el banner */
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 80px 20px; /* Mucho espacio para que se vea importante */
+}
+
+/* El botón amarillo de "Inscribirme Ahora" */
+.cta-btn {
+    display: inline-block; /* Se comporta como un botón sólido */
+    background: #ffd700;
+    color: #1350bb;
+    padding: 15px 40px;
+    border-radius: 30px; /* Botón con forma de pastilla */
+    text-decoration: none; /* Sin subrayado */
+    font-weight: bold; /* Letra gruesa */
+    transition: transform 0.3s; /* Animación de aumento */
+}
+
+/* El botón crece al pasar el mouse */
+.cta-btn:hover {
+    transform: scale(1.1); /* 10% más grande */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================================ */
+/* 5. PÁGINA NOSOTROS Y SUB-PÁGINAS (nosotros.html, historia, instalaciones...) */
+/* ============================================================================ */
+
+/* Sección introductoria de la página "Nosotros" (texto e imagen lateral) */
+.nosotros-intro {
+    display: flex; /* Usamos Flexbox para colocar el texto y la imagen uno al lado del otro */
+    align-items: center; /* Centra verticalmente el texto y la imagen */
+    gap: 50px; /* Espacio generoso entre el texto y la imagen */
+    margin-bottom: 60px; /* Separación con la siguiente sección */
+    flex-wrap: wrap; /* Permite que el texto y la imagen se apilen en pantallas pequeñas */
+}
+
+/* Contenedor del texto en la sección "Nosotros" */
+.nosotros-intro .intro-text {
+    flex: 1; /* Ocupa el espacio restante después de que la imagen tome su parte */
+    min-width: 300px; /* Asegura que el texto no se comprima demasiado */
+}
+
+/* Imagen dentro de la sección introductoria de "Nosotros" */
+.nosotros-intro .intro-image img {
+    width: 100%; /* La imagen ocupa todo el ancho de su contenedor */
+    height: auto; /* Mantiene la proporción original de la imagen */
+    border-radius: 20px; /* Esquinas redondeadas para un aspecto moderno */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1); /* Sombra para dar profundidad y un efecto flotante */
+}
+
+/* Cuadrícula de tarjetas para las subsecciones de "Nosotros" (Misión, Visión, etc.) */
+.nosotros-grid {
+    display: flex; /* Usamos Flexbox para organizar las tarjetas */
+    justify-content: space-between; /* Distribuye las tarjetas uniformemente en el espacio */
+    gap: 20px; /* Espacio entre cada tarjeta */
+    flex-wrap: wrap; /* Permite que las tarjetas se apilen en pantallas más pequeñas */
+    margin-bottom: 40px; /* Separación con la siguiente sección */
+}
+
+/* Estilo individual de cada tarjeta en la cuadrícula de "Nosotros" */
+.nosotros-card {
+    flex: 1; /* Cada tarjeta intenta ocupar el mismo ancho */
+    min-width: 260px; /* Ancho mínimo para que la tarjeta no se vea muy pequeña */
+    text-align: center; /* Centra el texto y la imagen dentro de la tarjeta */
+    background-color: #f9f9f9; /* Fondo gris muy claro para diferenciarla del fondo blanco */
+    border-radius: 12px; /* Esquinas ligeramente redondeadas */
+    /* Prepara una animación suave para cuando el mouse pase por encima */
+    transition: transform 0.3s ease; 
+    padding: 20px; /* Espacio interno para el contenido de la tarjeta */
+}
+
+/* Efecto al pasar el mouse sobre una tarjeta de "Nosotros" */
+.nosotros-card:hover {
+    transform: translateY(-5px); /* La tarjeta se eleva 5 píxeles */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15); /* La sombra se hace más pronunciada, dando un efecto de "flotar" */
+}
+
+/* Imágenes dentro de las tarjetas de "Nosotros" */
+.nosotros-card img {
+    width: 100%; /* La imagen ocupa todo el ancho de su contenedor */
+    aspect-ratio: 4 / 3; /* Mantiene una proporción de ancho a alto de 4:3 (más ancha que alta) */
+    object-fit: cover; /* Recorta la imagen para que llene el espacio sin deformarse */
+    border-radius: 10px; /* Esquinas redondeadas para la imagen */
+    border: 3px solid #1350bb; /* Un marco azul distintivo alrededor de la imagen */
+}
+
+/* Contenedores para las secciones de Historia e Instalaciones (texto e imagen) */
+.historia-wrapper, .instalaciones-wrapper {
+    display: flex; /* Usamos Flexbox para organizar el contenido (texto e imagen) */
+    align-items: center; /* Centra verticalmente los elementos */
+    gap: 30px; /* Espacio entre el texto y la imagen */
+    flex-wrap: wrap; /* Permite que los elementos se apilen en pantallas pequeñas */
+}
+
+/* Estilo para las imágenes específicas de Historia e Instalaciones */
+.img-historia, .img-instalacion {
+    /* max-width: Reducimos el ancho máximo de 500px a 400px para que la imagen no domine tanto espacio */
+    max-width: 400px; 
+    width: 100%;
+    border-radius: 15px; /* Esquinas redondeadas para un look más moderno */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Sombra suave para dar profundidad */
+}
+
+/* Ajustes para la sección de detalles de instalaciones (donde aparecen el Plano y las Indicaciones) */
+.instalaciones-detalles ol {
+    display: flex; /* Usamos Flexbox para alinear el plano y las instrucciones en una fila */
+    gap: 30px; /* Espacio de separación entre las dos columnas (plano vs texto) */
+    flex-wrap: wrap; /* Si no caben (en celulares), el segundo elemento baja automáticamente */
+    margin-top: 30px; /* Separación con el contenido superior */
+    padding-left: 0; /* Quitamos la sangría por defecto de las listas ordenadas <ol> */
+}
+
+.instalaciones-detalles li {
+    flex: 1; /* Esto hace que el plano y las indicaciones se repartan el ancho al 50% cada uno */
+    min-width: 280px; /* Evita que las columnas sean tan delgadas que no se entiendan */
+    text-align: center; /* Centramos tanto la imagen del plano como el texto debajo */
+    list-style: none; /* Quitamos el numerito (1, 2...) para que la estética sea más limpia */
+}
+
+.instalaciones-detalles img {
+    max-width: 320px; /* Limitamos el tamaño del plano para que no sea gigante */
+    width: 100%; /* Si el espacio es menor a 320px, la imagen se encoge solita */
+    height: auto; /* Mantiene la proporción para que el mapa no se vea estirado */
+    border-radius: 10px; /* Esquinas suaves */
+    margin-bottom: 15px; /* Separación con el texto explicativo de abajo */
+    border: 1px solid #ddd; /* Un borde gris muy finito para que la imagen resalte del fondo */
+}
+
+/* ============================================================================ */
+/* 6. PROGRAMA ACADÉMICO (programa_academico.html y niveles)                    */
+/* ============================================================================ */
+
+/* Estilo para los títulos principales de sección (Preescolar, Primaria, etc.) */
+.titulo-seccion {
+    text-align: center; /* Centramos el texto para darle importancia */
+    color: #1350bb; /* Azul representativo del colegio */
+    font-size: 2.2rem; /* Un tamaño grande para que destaque como título principal */
+    margin-bottom: 40px; /* Espacio de aire por debajo antes de empezar la cuadrícula */
+}
+
+/* Contenedor que organiza las tarjetas de los niveles educativos */
+.programas-grid {
+    display: flex; /* Flexbox para poner Preescolar, Primaria y Bachillerato en fila */
+    justify-content: space-between; /* Los separa equitativamente ocupando todo el ancho */
+    gap: 30px; /* Hueco de 30px entre cada tarjeta de programa */
+    flex-wrap: wrap; /* En tablets o móviles, las tarjetas bajarán solas para no amontonarse */
+}
+
+/* Estilo base para cada tarjeta (Preescolar, Primaria, Bachillerato) */
+.programa-card {
+    flex: 1; /* Todas las tarjetas miden lo mismo */
+    min-width: 280px; /* Si hay poco espacio, no dejan que se compriman demasiado */
+    text-align: center; /* Centramos el título del nivel y su foto */
+}
+
+/* Estilo de las fotografías dentro de la sección de Programas */
+.programa-card img {
+    width: 100%; /* La foto llena el ancho de la tarjeta */
+    height: 250px; /* Forzamos una altura igual para que todas las fotos se alineen perfecto */
+    /* object-fit: cover es vital para que las fotos no se vean "estiradas" al forzar el alto */
+    object-fit: cover; 
+    border-radius: 15px; /* Bordes redondos elegantes */
+    border: 4px solid #1350bb; /* Un marco azul grueso para resaltar la imagen */
+    /* Preparamos la animación para que el zoom sea fluido */
+    transition: transform 0.3s ease; 
+}
+
+/* El efecto visual de interacción al pasar el ratón */
+.programa-card img:hover {
+    transform: scale(1.05); /* La foto crece un 5% (efecto lupa suave) */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================================ */
+/* 7. PÁGINA DE SERVICIOS (servicios.html)                                      */
+/* ============================================================================ */
+
+/* Configuración de la rejilla para los servicios (Comedor, Transporte, etc.) */
+.servicios-grid {
+    display: grid; /* Usamos Grid para organizar las tarjetas de servicio */
+    /* Crea columnas automáticas que se ajustan solas: mínimo 280px, máximo reparten el espacio */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px; /* Espacio de separación entre las tarjetas */
+    margin: 40px 0; /* Separación de la cuadrícula con el contenido de arriba y abajo */
+}
+
+/* Estilo individual de cada tarjeta de servicio */
+.servicio-card {
+    background: #fff; /* Fondo blanco para resaltar sobre el gris claro */
+    padding: 25px; /* Espacio interno para que el contenido no toque los bordes */
+    border-radius: 15px; /* Esquinas redondeadas */
+    text-align: center; /* Centramos el texto y la imagen */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* Sombra muy sutil para dar elegancia */
+    border: 1px solid #eee; /* Borde gris muy suave */
+    /* Preparamos la animación: si algo cambia (como la posición), tardará 0.3 segundos */
+    transition: transform 0.3s ease; 
+}
+
+/* Efecto de "levitación" cuando el mouse pasa sobre la tarjeta */
+.servicio-card:hover {
+    transform: translateY(-10px); /* La tarjeta sube 10 píxeles */
+}
+
+/* Contenedores para multimedia (Videos y Mapas) */
+.video-container, .mapa-container {
+    position: relative; /* Necesario para que el video/mapa interno se posicione respecto a esto */
+    /* Este es un truco matemático: 56.25% crea un espacio con proporción 16:9 (como el cine) */
+    padding-bottom: 56.25%; 
+    height: 0; /* El alto lo da el padding-bottom anterior */
+    overflow: hidden; /* Corta cualquier cosa que intente salirse del borde redondeado */
+    border-radius: 15px; /* Bordes suaves para el video y el mapa */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* Sombra para dar profundidad */
+}
+
+
+/* Clase de utilidad para centrar textos rápidamente */
+.text-center {
+    text-align: center;
+}
+
+/* Imágenes dentro de las tarjetas de servicio */
+.servicio-img {
+    width: 100%; /* Ocupa todo el ancho de la tarjeta */
+    height: 180px; /* Altura fija para mantener el orden visual */
+    /* object-fit: cover asegura que la foto llene el espacio sin verse estirada (la recorta un poco) */
+    object-fit: cover; 
+    border-radius: 10px; /* Redondeamos las esquinas de la foto */
+    margin-bottom: 15px; /* Espacio con el título que viene debajo */
+}
+
+/* Línea divisoria decorativa */
+.section-divider {
+    margin: 50px 0; /* Mucho aire arriba y abajo */
+    border: 0; /* Quitamos el borde por defecto */
+    border-top: 1px solid #eee; /* Creamos una línea muy fina y suave */
+}
+
+/* Estilo para el reproductor de audio del himno */
+.audio-player {
+    width: 100%; /* Se adapta al ancho disponible */
+    max-width: 500px; /* Pero no permitimos que sea demasiado gigante */
+    margin-top: 15px; /* Separación con el texto de arriba */
+}
+
+/* Esta regla hace que el video o el mapa de Google ocupen TODO el contenedor responsivo */
+.video-container video, .mapa-container iframe {
+    position: absolute; /* Se "pega" al contenedor relativo que creamos arriba */
+    top: 0;
+    left: 0;
+    width: 100%; /* Llena el ancho */
+    height: 100%; /* Llena el alto */
+    border: 0; /* Quita bordes extraños en los mapas */
+}
+
+/* Bloque destacado para la sección del himno */
+.audio-section {
+    background: #f4f7fc; /* Un azul grisáceo muy pálido para resaltar la zona de audio */
+    padding: 30px; /* Espacio para que el reproductor no se sienta apretado */
+    border-radius: 15px; /* Esquinas redondas */
+    text-align: center; /* Centramos el reproductor y el texto */
+    margin-top: 40px; /* Separación con lo que venga arriba */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================================ */
+/* 8. PÁGINA DE NOTICIAS (noticias.html)                                        */
+/* ============================================================================ */
+
+/* El artículo de cada noticia en el listado principal */
+.noticias-list article {
+    background: #fff; 
+    padding: 30px; 
+    border-radius: 15px; 
+    margin-bottom: 30px; /* Espacio entre una noticia y la siguiente */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+    border-left: 5px solid #1350bb; /* Agrega un detalle visual azul a la izquierda */
+    transition: transform 0.3s ease; /* Prepara el movimiento suave */
+}
+
+/* Efecto de desplazamiento lateral al pasar el mouse por la noticia */
+.noticias-list article:hover {
+    transform: translateX(10px); /* La noticia se mueve 10 píxeles a la derecha */
+}
+
+/* Títulos de las noticias individuales */
+.noticias-list h3 {
+    color: #1350bb; /* Azul institucional */
+    margin-bottom: 10px; 
+}
+
+/* La foto que aparece en la lista de noticias */
+.noticia-img-list {
+    width: 100%; 
+    height: 300px; /* Altura fija para que la lista sea uniforme */
+    object-fit: cover; /* Evita que la foto se estire */
+    border-radius: 10px; 
+    margin-bottom: 15px; 
+}
+
+/* La etiqueta de tiempo (fecha) de la noticia */
+.noticias-list time {
+    font-size: 0.85rem; 
+    color: #777; /* Un gris neutro */
+    display: block; /* Ocupa su propia línea */
+    margin-bottom: 5px; 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================================ */
+/* 9. PÁGINA DE CONTACTO E INSCRIPCIONES (contacto.html)                        */
+/* ============================================================================ */
+
+/* Contenedor que organiza el formulario y la información de contacto */
+.contacto-wrapper {
+    display: flex; /* Divide el espacio en dos columnas (formulario e info) */
+    gap: 40px; /* Espacio de 40px entre las dos columnas */
+    flex-wrap: wrap; /* En celulares, la info lateral bajará debajo del formulario */
+    margin-top: 20px;
+    align-items: flex-start; /* Alinea los elementos al inicio superior */
+}
+
+/* Columna del formulario (ocupa 2 partes del espacio) */
+.contacto-form-section {
+    flex: 2; /* Indica que este bloque es más ancho que la barra lateral */
+    min-width: 320px; /* Evita que se achique demasiado en pantallas pequeñas */
+}
+
+/* Columna de información lateral (ocupa 1 parte del espacio) */
+.contacto-info-sidebar {
+    flex: 1; /* Ocupa menos espacio que el formulario */
+    min-width: 300px; 
+}
+
+/* El cuadro blanco del formulario */
+.contacto-form {
+    background: #fdfdfd;
+    padding: 30px; 
+    border-radius: 15px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+    border: 1px solid #eee; 
+    margin-top: 20px; 
+}
+
+/* Bloque que contiene una etiqueta (label) y un campo (input) */
+.form-group {
+    margin-bottom: 20px; /* Separación de 20px entre cada campo del formulario */
+}
+
+/* Estilo para los nombres de los campos (Nombre, Email, etc.) */
+.form-group label {
+    display: block; /* Ocupan su propia línea arriba del input */
+    margin-bottom: 8px; /* Espacio con el campo de texto */
+    font-weight: 600; /* Letra semi-negrita */
+    color: #1350bb; /* Azul institucional para los títulos del formulario */
+}
+
+/* Estilos para los campos de texto, selectores y áreas de mensaje */
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    width: 100%; /* Ocupan todo el ancho del formulario */
+    padding: 12px; /* Relleno interno para que el texto respire */
+    border: 1px solid #ddd; /* Borde gris suave */
+    border-radius: 8px; /* Esquinas redondeadas */
+    font-family: inherit; /* Hereda la tipografía 'Segoe UI' del sitio */
+    font-size: 1rem; 
+    transition: border-color 0.3s; /* Animación al hacer foco */
+}
+
+/* Cambia el color del borde cuando el usuario está escribiendo en el campo */
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+    outline: none; /* Quitamos el resalte predeterminado del navegador */
+    border-color: #1350bb; /* El borde se vuelve azul colegio */
+}
+
+/* Tarjeta azul informativa (Barra lateral) */
+.info-card {
+    background: #1350bb; 
+    color: white; /* Texto blanco para legibilidad */
+    padding: 30px; 
+    border-radius: 15px; 
+    margin-bottom: 30px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+}
+
+/* Título dentro de la tarjeta informativa lateral */
+.info-card h3 {
+    margin-bottom: 20px; 
+    /* Una línea delgada debajo del título para separar temas */
+    border-bottom: 1px solid rgba(255,255,255,0.2); 
+    padding-bottom: 10px; 
+}

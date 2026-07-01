@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios - Nuevo Horizonte</title>
+    <link rel="stylesheet" href="css/estilos_generales.css">
+</head>
+<body>
+    <header class="main-header">
+        <img src="img/logo.png" alt="Logo Nuevo Horizonte" class="logo">
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li class="con-submenu">
+                    <a href="nosotros.html">Nosotros</a>
+                    <ul class="submenu">
+                        <li><a href="nosotros_historia.html">Historia</a></li>
+                        <li><a href="nosotros_instalaciones.html">Instalaciones</a></li>
+                        <li><a href="nosotros_mision.html">Misión</a></li>
+                        <li><a href="nosotros_vision.html">Visión</a></li>
+                        <li><a href="nosotros_perfil_institucional.html">Perfil</a></li>
+                    </ul>
+                </li>
+                <li class="con-submenu">
+                    <a href="programa_academico.html">Programa Académico</a>
+                    <ul class="submenu">
+                        <li><a href="programa_preescolar.html">Preescolar</a></li>
+                        <li><a href="programa_primaria.html">Primaria</a></li>
+                        <li><a href="programa_bachillerato.html">Bachillerato</a></li>
+                    </ul>
+                </li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="noticias.html">Noticias</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="search-container">
+            <form action="#"><input type="text" class="search-input" placeholder="Buscar..."><button type="submit" class="search-btn">🔍</button></form>
+        </div>
+    </header>
+
+    <main class="container content-section">
+        <h1 class="titulo-seccion">Bienestar y Apoyo Estudiantil</h1>
+        <p class="text-center">En Nuevo Horizonte, brindamos servicios de alta calidad para garantizar la seguridad, salud y desarrollo integral de nuestra comunidad.</p>
+
+        <!-- Sección de Tarjetas: Muestra los servicios principales con fotos -->
+        <div class="servicios-grid">
+            <div class="servicio-card">
+                <img src="img/colegio.png" alt="Transporte" class="servicio-img">
+                <h3>Transporte Escolar</h3>
+                <p>Rutas seguras con monitoreo GPS en tiempo real y personal altamente calificado.</p>
+            </div>
+            <div class="servicio-card">
+                <img src="img/instalaciones.png" alt="Comedor" class="servicio-img">
+                <h3>Comedor Saludable</h3>
+                <p>Menús balanceados diseñados por nutricionistas para un crecimiento óptimo.</p>
+            </div>
+            <div class="servicio-card">
+                <img src="img/perfil.png" alt="Orientación" class="servicio-img">
+                <h3>Departamento de Orientación</h3>
+                <p>Apoyo psicopedagógico constante para estudiantes y familias.</p>
+            </div>
+        </div>
+
+        <hr class="section-divider">
+                                <!--tabla horarios de atencion-->
+        <h2>Horarios de Atención</h2>
+        <p class="text-center">Consulta nuestros horarios para los servicios principales.</p>
+        <table style="width: 100%; max-width: 600px; margin: 20px auto; border-collapse: collapse;">
+            <thead>
+                <tr style="background-color: #1350bb; color: white;">
+                    <th style="padding: 10px; border: 1px solid #ddd;">Servicio</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Lunes a Viernes</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Sábados</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Transporte Escolar</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">6:00 AM - 5:00 PM</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">No disponible</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Comedor</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">11:30 AM - 1:30 PM</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">No disponible</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Multimedia: Reproductor de video institucional -->
+        <h2>Experiencia Nuevo Horizonte</h2>
+        <p>Conoce un poco más sobre nuestra vida institucional a través de este video.</p>
+        <div class="video-container">
+            <video controls poster="img/colegio.png">
+                <source src="video/horizonte.mp4" type="video/mp4">
+                Tu navegador no soporta el formato de video.
+            </video>
+        </div>
+
+        <!-- Multimedia: Reproductor de audio para el himno -->
+        <div class="audio-section">
+            <h3>Himno del Colegio</h3>
+            <p>Escucha las notas que representan nuestro orgullo institucional.</p>
+            <audio controls class="audio-player">
+                <source src="audio/Llama_Soberana.mp3" type="audio/mpeg">
+                Tu navegador no soporta el formato de audio.
+            </audio>
+        </div>
+
+        <!-- Ubicación: Mapa interactivo de Google -->
+        <h2 style="margin-top: 60px;">Encuéntranos</h2>
+        <p>Visita nuestro campus y conoce de cerca el futuro de la educación.</p>
+        <div class="mapa-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.4258285521!2d-74.062083!3d4.711!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNMKwNDInMzkuNiJOIDc0wrAwMyczMy41Ilc!5e0!3m2!1ses!2sco!4v1620000000000!5m2!1ses!2sco" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </main>
+
+    <footer class="site-footer"><div class="footer-content"><p>&copy; 2023 Colegio Nuevo Horizonte.</p></div></footer>
+</body>
+</html>
