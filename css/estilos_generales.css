@@ -128,6 +128,9 @@ main {
 .menu {
     list-style: none; /* Borramos los puntitos de la lista */
     display: flex; /* Colocamos los botones en una sola fila horizontal */
+    flex-direction: row; /* Mantiene la orientación horizontal */
+    flex-wrap: wrap; /* Permite que los elementos se ajusten sin romper el orden */
+    gap: 6px; /* Separación ligera entre opciones */
 }
 
 /* Estilos para cada enlace del menú */
