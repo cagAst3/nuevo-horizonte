@@ -134,6 +134,7 @@ main {
 .menu a {
     display: block; /* Hacemos que todo el espacio del botón sea clickable */
     color: #fff; /* Color de letra blanco para resaltar en el fondo azul */
+    background-color: #1350bb; /* Mismo color del encabezado para unificar la identidad visual */
     text-decoration: none; /* Quitamos el subrayado de los enlaces */
     padding: 20px; /* Damos mucho espacio para que sea fácil de tocar en celulares */
     font-weight: 600; /* Letra semi-negrita */
@@ -142,7 +143,8 @@ main {
 
 /* Efecto cuando el mouse está sobre una opción del menú */
 .menu a:hover {
-    background-color: #0b2e6a; /* Fondo azul más oscuro para dar feedback al usuario */
+    background-color: #1350bb; /* Mantiene el mismo tono azul para que todo quede uniforme */
+    color: #ffd700; /* Un detalle amarillo para resaltar sin romper el estilo */
 }
 
 /* Los elementos que contienen un menú desplegable (Nosotros, Programa) */
