@@ -534,20 +534,20 @@ ul.submenu a:hover {
     max-width: 700px;
     margin: 40px auto;
     padding: 35px;
-    background: linear-gradient(135deg, #f7fbff 0%, #eef5ff 100%);
+    background: linear-gradient(135deg, #0f3f8a 0%, #1350bb 100%);
     border: 1px solid #cfe0ff;
     border-radius: 16px;
-    box-shadow: 0 8px 25px rgba(19, 80, 187, 0.12);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
 }
 
 .formulario-wrapper h1 {
-    color: #1350bb;
+    color: #ffffff;
     margin-bottom: 10px;
 }
 
 .formulario-wrapper p {
     margin-bottom: 25px;
-    color: #4a4a4a;
+    color: #eaf3ff;
 }
 
 .formulario-simple {
@@ -564,7 +564,7 @@ ul.submenu a:hover {
 
 .form-row label {
     font-weight: 600;
-    color: #123b7a;
+    color: #ffffff;
 }
 
 .form-row input,
@@ -575,27 +575,28 @@ ul.submenu a:hover {
     font-size: 15px;
     outline: none;
     background: #ffffff;
+    color: #123b7a;
 }
 
 .form-row input:focus,
 .form-row textarea:focus {
-    border-color: #1350bb;
-    box-shadow: 0 0 0 3px rgba(19, 80, 187, 0.12);
+    border-color: #ffd700;
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.25);
 }
 
 .btn-formulario {
     border: none;
-    background: #1350bb;
-    color: white;
+    background: #ffd700;
+    color: #0f3f8a;
     padding: 12px 20px;
     border-radius: 30px;
     cursor: pointer;
-    font-weight: 600;
+    font-weight: 700;
     width: fit-content;
 }
 
 .btn-formulario:hover {
-    background: #0f3f8a;
+    background: #ffea70;
 }
 
 /* ============================================================================ */
