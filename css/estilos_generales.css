@@ -531,10 +531,10 @@ ul.submenu a:hover {
     max-width: 700px;
     margin: 40px auto;
     padding: 35px;
-    background: #f8fbff;
-    border: 1px solid #dce8ff;
+    background: linear-gradient(135deg, #f7fbff 0%, #eef5ff 100%);
+    border: 1px solid #cfe0ff;
     border-radius: 16px;
-    box-shadow: 0 8px 25px rgba(19, 80, 187, 0.08);
+    box-shadow: 0 8px 25px rgba(19, 80, 187, 0.12);
 }
 
 .formulario-wrapper h1 {
@@ -571,6 +571,7 @@ ul.submenu a:hover {
     border-radius: 10px;
     font-size: 15px;
     outline: none;
+    background: #ffffff;
 }
 
 .form-row input:focus,
