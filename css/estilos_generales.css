@@ -501,6 +501,74 @@ ul.submenu a:hover {
 
 
 
+/* Formularios simples */
+.formulario-wrapper {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 35px;
+    background: #f8fbff;
+    border: 1px solid #dce8ff;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(19, 80, 187, 0.08);
+}
+
+.formulario-wrapper h1 {
+    color: #1350bb;
+    margin-bottom: 10px;
+}
+
+.formulario-wrapper p {
+    margin-bottom: 25px;
+    color: #4a4a4a;
+}
+
+.formulario-simple {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-row label {
+    font-weight: 600;
+    color: #123b7a;
+}
+
+.form-row input,
+.form-row textarea {
+    padding: 12px 14px;
+    border: 1px solid #c7d8f7;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+    border-color: #1350bb;
+    box-shadow: 0 0 0 3px rgba(19, 80, 187, 0.12);
+}
+
+.btn-formulario {
+    border: none;
+    background: #1350bb;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    width: fit-content;
+}
+
+.btn-formulario:hover {
+    background: #0f3f8a;
+}
+
 /* ============================================================================ */
 /* 5. PÁGINA NOSOTROS Y SUB-PÁGINAS (nosotros.html, historia, instalaciones...) */
 /* ============================================================================ */
