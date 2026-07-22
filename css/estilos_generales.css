@@ -517,18 +517,19 @@ ul.submenu a:hover {
     display: block;
     text-align: center;
     padding: 20px;
-    background: #f5f9ff;
+    background: linear-gradient(135deg, #1350bb 0%, #0f3f8a 100%);
     border: 1px solid #d7e7ff;
     border-radius: 12px;
-    color: #1350bb;
+    color: #ffffff;
     text-decoration: none;
     font-weight: 700;
+    box-shadow: 0 8px 18px rgba(19, 80, 187, 0.18);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card-formulario:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 18px rgba(19, 80, 187, 0.12);
+    box-shadow: 0 10px 22px rgba(19, 80, 187, 0.25);
 }
 
 /* Formularios simples */
